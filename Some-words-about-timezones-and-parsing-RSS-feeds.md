@@ -1,0 +1,1 @@
+Had a situation where a parsed RSS feed was getting its DST adjustment twice.
