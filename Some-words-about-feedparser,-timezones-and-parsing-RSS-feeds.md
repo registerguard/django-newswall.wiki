@@ -1,1 +1,1 @@
-Had a situation where a parsed RSS feed was getting its DST adjustment twice.
+Had a situation where a datetime parsed by `feedparser` from an RSS feed was getting its DST adjustment made twice.
