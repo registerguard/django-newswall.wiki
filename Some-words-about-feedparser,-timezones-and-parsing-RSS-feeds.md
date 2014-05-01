@@ -1,4 +1,4 @@
-Had a situation where an RSS feed entry datetime parsed by `feedparser` was getting its DST adjustment made twice.
+Had a situation where an RSS feed entry datetime string getting parsed by `feedparser` was getting its DST adjustment made twice (effectively yielding a MDT, rather than PDT).
 
 Micky found the`from email.utils import parsedate` fix, then I was able to fix the `feedparser` call with `datetime.fromtimestamp(time.mktime(entry.published_parsed[:8] + (-1,)))`. The key bit is this: 
 `entry.published_parsed[:8] + (-1,)`
