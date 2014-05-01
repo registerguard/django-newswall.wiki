@@ -1,7 +1,51 @@
 Had a situation where an RSS feed entry datetime parsed by `feedparser` was getting its DST adjustment made twice.
 
-Micky found one fix, then I was able to fix the `feedparser` call:
+Micky found the`from email.utils import parsedate` fix, then I was able to fix the `feedparser` call with `datetime.fromtimestamp(time.mktime(entry.published_parsed[:8] + (-1,)))`. The key bit is this: 
+`entry.published_parsed[:8] + (-1,)`
+which throws out the `tm_isdst=0` that `feedparser` returns and subs in a '-1' that says, "I don't know about the timezone." Then the rest of the datetime machinery handles things okay ... 
 
 ```python
+"""
+RSS Feed Provider
+=================
+
+Required configuration keys::
+
+    {
+    "provider": "newswall.providers.feed",
+    "source": "http://twitter.com/statuses/user_timeline/feinheit.rss"
+    }
+"""
+from datetime import datetime
+import feedparser
+import pytz
+import time
 from email.utils import parsedate
+
+from newswall.providers.base import ProviderBase
+
+class Provider(ProviderBase):
+    def update(self):
+        feed = feedparser.parse(self.config['source'])
+        
+        for entry in feed['entries']:
+            if hasattr(entry, 'date_parsed'):
+                timestamp = datetime.fromtimestamp(
+                    time.mktime(entry.date_parsed))
+            elif hasattr(entry, 'published_parsed'):
+                timestamp = datetime.fromtimestamp(
+                    time.mktime(entry.published_parsed[:8] + (-1,)))
+                print '\npost timestamp         : %s, title: %s' % (timestamp, entry.title)
+                print 'python parsedate       : %s, title: %s' % (datetime(*(parsedate(entry.published)[:6])), entry.title)
+            else:
+                timestamp = datetime.now()
+            
+            timestamp = timestamp.replace(tzinfo=pytz.utc)
+            
+            self.create_story(
+                entry.link,
+                title=entry.title,
+                body=entry.description,
+                timestamp=timestamp,
+            )
 ```
