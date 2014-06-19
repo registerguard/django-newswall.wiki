@@ -4,6 +4,7 @@ Micky found the`from email.utils import parsedate` fix, then I was able to fix t
 `entry.published_parsed[:8] + (-1,)`
 which throws out the `tm_isdst=0` of the 9-tuple that `feedparser` returns and subs in a '-1' value for `tm_isdst` that says, "I don't know about the timezone." Then the rest of the python `datetime` internals seem to handle things okay ... 
 
+`django-newswall/newswall/providers/feed.py`
 ```python
 """
 RSS Feed Provider
