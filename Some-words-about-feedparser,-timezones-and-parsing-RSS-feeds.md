@@ -54,3 +54,8 @@ class Provider(ProviderBase):
 ***
 **June 20, 2014**:
 Most helpful/The New Hotness! [Python - How to get timezone from RSS feed](http://stackoverflow.com/questions/20867795/python-how-to-get-timezone-from-rss-feed)
+
+It's as simple as this:
+```python
+                timestamp = parser.parse(entry.published)
+```
