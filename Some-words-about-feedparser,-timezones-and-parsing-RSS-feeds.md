@@ -53,9 +53,9 @@ class Provider(ProviderBase):
 ```
 
 ***
-**June 19, 2014** changes:
+**June 19, 2014,** changes:
 
-Added AP WebFeeds Manager feeds. Atom feeds yielded an hour-off timestamp. Switched to "regular" RSS feed and we get correct timestamps 
+Added **AP WebFeeds Manager** feeds. Atom feeds yielded an hour-off timestamp. Switched to "regular" RSS feed and we get correct timestamps 
 
 In `django-newswall/newswall/providers/feed.py` switched from
 ```python
