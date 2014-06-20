@@ -75,4 +75,4 @@ to:
 
 ***
 **June 20, 2014**:
-Most helpful [Python - How to get timezone from RSS feed](http://stackoverflow.com/questions/20867795/python-how-to-get-timezone-from-rss-feed)
+Most helpful: [Python - How to get timezone from RSS feed](http://stackoverflow.com/questions/20867795/python-how-to-get-timezone-from-rss-feed)
