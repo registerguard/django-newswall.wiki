@@ -62,8 +62,6 @@ In `django-newswall/newswall/providers/feed.py` switched from
 
                 timestamp = datetime.fromtimestamp(
                     time.mktime(entry.published_parsed[:8] + (-1,)))
-                
-
 ```
 to:
 ```python
