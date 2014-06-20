@@ -58,6 +58,8 @@ Most helpful/The New Hotness! [Python - How to get timezone from RSS feed](http:
 It's as simple as this:
 ```python
 from dateutil import parser
+
    ...
+
                 timestamp = parser.parse(entry.published)
 ```
