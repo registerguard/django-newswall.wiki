@@ -69,7 +69,7 @@ to:
 ```python
                 timestamp = datetime(*(parsedate(entry.published)[:6]))
 ```
-... and commented out:
+... and commented out ~line 36:
 ```python
 #             timestamp = timestamp.replace(tzinfo=pytz.utc)
 ```
