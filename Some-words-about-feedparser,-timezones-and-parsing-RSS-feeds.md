@@ -51,3 +51,21 @@ class Provider(ProviderBase):
                 timestamp=timestamp,
             )
 ```
+
+***
+**June 19, 2014** changes:
+
+Added AP WebFeeds Manager feeds. Atom feeds yielded an hour-off timestamp. Switched to "regular" RSS feed and we get correct timestamps 
+
+In `django-newswall/newswall/providers/feed.py` switched from
+```python
+
+                timestamp = datetime.fromtimestamp(
+                    time.mktime(entry.published_parsed[:8] + (-1,)))
+                
+
+```
+to:
+```python
+                timestamp = datetime(*(parsedate(entry.published)[:6]))
+```
