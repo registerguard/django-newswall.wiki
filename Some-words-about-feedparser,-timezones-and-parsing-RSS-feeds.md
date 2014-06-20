@@ -51,28 +51,6 @@ class Provider(ProviderBase):
                 timestamp=timestamp,
             )
 ```
-
-***
-**June 19, 2014,** changes:
-
-Added **AP WebFeeds Manager** feeds. Atom feeds yielded an hour-off timestamp. Switched to "regular" RSS feed and we get correct timestamps 
-
-In `django-newswall/newswall/providers/feed.py` switched from
-```python
-
-                timestamp = datetime.fromtimestamp(
-                    time.mktime(entry.published_parsed[:8] + (-1,)))
-```
-to:
-```python
-                timestamp = datetime(*(parsedate(entry.published)[:6]))
-```
-... and commented out ~line 36:
-```python
-#             timestamp = timestamp.replace(tzinfo=pytz.utc)
-```
-... but of course, all this can be seen in commit d1404a25b57d2079b84d25a213b1212a37f82ed6
-
 ***
 **June 20, 2014**:
-Most helpful: [Python - How to get timezone from RSS feed](http://stackoverflow.com/questions/20867795/python-how-to-get-timezone-from-rss-feed)
+Most helpful/The New Hotness! [Python - How to get timezone from RSS feed](http://stackoverflow.com/questions/20867795/python-how-to-get-timezone-from-rss-feed)
